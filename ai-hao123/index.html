@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI导航 — 发现最好用的AI工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ========== CSS Variables ========== */
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #16161f;
+  --bg-card-hover: #1c1c28;
+  --text-primary: #e8e8ed;
+  --text-secondary: #8888a0;
+  --text-muted: #55556a;
+  --border: #222236;
+  --border-hover: #333350;
+  
+  /* Category colors */
+  --c-general: #6366f1;
+  --c-general-bg: rgba(99, 102, 241, 0.08);
+  --c-video: #ec4899;
+  --c-video-bg: rgba(236, 72, 153, 0.08);
+  --c-image: #f59e0b;
+  --c-image-bg: rgba(245, 158, 11, 0.08);
+  --c-code: #10b981;
+  --c-code-bg: rgba(16, 185, 129, 0.08);
+  --c-audio: #8b5cf6;
+  --c-audio-bg: rgba(139, 92, 246, 0.08);
+  --c-writing: #06b6d4;
+  --c-writing-bg: rgba(6, 182, 212, 0.08);
+  --c-search: #f97316;
+  --c-search-bg: rgba(249, 115, 22, 0.08);
+  --c-design: #e11d48;
+  --c-design-bg: rgba(225, 29, 72, 0.08);
+  --c-productivity: #84cc16;
+  --c-productivity-bg: rgba(132, 204, 22, 0.08);
+  --c-agent: #14b8a6;
+  --c-agent-bg: rgba(20, 184, 166, 0.08);
+  --c-3d: #a855f7;
+  --c-3d-bg: rgba(168, 85, 247, 0.08);
+  --c-data: #3b82f6;
+  --c-data-bg: rgba(59, 130, 246, 0.08);
+}
+
+/* ========== Reset & Base ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #333350 transparent;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== Background Effects ========== */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(ellipse 600px 400px at 20% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 350px at 80% 30%, rgba(236, 72, 153, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 50% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ========== Noise Overlay ========== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========== Layout ========== */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== Header ========== */
+.header {
+  padding: 48px 0 32px;
+  text-align: center;
+  position: relative;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.logo-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 4px 24px rgba(99, 102, 241, 0.3);
+}
+
+.logo-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #e8e8ed 0%, #8888a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* ========== Search Bar ========== */
+.search-wrapper {
+  max-width: 640px;
+  margin: 28px auto 0;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px 14px 48px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  border-color: var(--c-general);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1), 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.search-count {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.search-count span {
+  color: var(--c-general);
+  font-weight: 500;
+}
+
+/* ========== Category Nav ========== */
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 28px auto 40px;
+  max-width: 1000px;
+}
+
+.cat-btn {
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.cat-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.cat-btn.active {
+  border-color: var(--c-general);
+  color: #fff;
+  background: rgba(99, 102, 241, 0.15);
+}
+
+/* ========== Category Section ========== */
+.category-section {
+  margin-bottom: 48px;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.category-section:nth-child(2) { animation-delay: 0.05s; }
+.category-section:nth-child(3) { animation-delay: 0.1s; }
+.category-section:nth-child(4) { animation-delay: 0.15s; }
+.category-section:nth-child(5) { animation-delay: 0.2s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.category-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.category-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.category-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ========== Tool Grid ========== */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+/* ========== Tool Card ========== */
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tool-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tool-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.tool-card:hover::before {
+  opacity: 1;
+}
+
+.tool-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.tool-name {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tool-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tool-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.tool-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.tool-tag.cn { background: rgba(239, 68, 68, 0.12); color: #f87171; }
+.tool-tag.global { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
+.tool-tag.free { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+.tool-tag.hot { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+.tool-tag.new { background: rgba(168, 85, 247, 0.12); color: #c084fc; }
+.tool-tag.open { background: rgba(6, 182, 212, 0.12); color: #22d3ee; }
+
+/* ========== Footer ========== */
+.footer {
+  text-align: center;
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+}
+
+.footer p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.footer a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--c-general);
+}
+
+/* ========== Hidden ========== */
+.hidden { display: none !important; }
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .header { padding: 32px 0 24px; }
+  .logo-text { font-size: 24px; }
+  .tool-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+  }
+  .tool-card { padding: 12px; }
+  .category-nav { gap: 6px; }
+  .cat-btn { padding: 6px 12px; font-size: 12px; }
+}
+
+/* ========== Scroll to top ========== */
+.scroll-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 99;
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* ========== No Results ========== */
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.no-results-text {
+  font-size: 16px;
+}
+
+/* ========== Stats Bar ========== */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 24px 0 0;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text">AI Navigator</div>
+    </div>
+    <p class="subtitle">一站式发现全球最好用的 AI 工具</p>
+    
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num" id="toolCount">0</div>
+        <div class="stat-label">AI 工具</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="catCount">0</div>
+        <div class="stat-label">分类</div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索 AI 工具名称、描述或标签...">
+    </div>
+    <div class="search-count" id="searchCount"></div>
+
+    <!-- Category Nav -->
+    <nav class="category-nav" id="categoryNav"></nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="mainContent"></main>
+
+  <!-- No Results -->
+  <div class="no-results hidden" id="noResults">
+    <div class="no-results-icon">🔎</div>
+    <div class="no-results-text">没有找到匹配的工具，换个关键词试试？</div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>AI Navigator · 持续收录优质 AI 工具 · 数据更新于 2026.04</p>
+  </footer>
+</div>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" title="回到顶部">↑</button>
+
+<script>
+// ============================================================
+// AI TOOLS DATABASE
+// ============================================================
+const AI_TOOLS = [
+  // ======== 通用大模型 / General LLM ========
+  {
+    category: "通用大模型",
+    categoryColor: "general",
+    icon: "🤖",
+    tools: [
+      { name: "ChatGPT", url: "https://chat.openai.com", desc: "OpenAI 旗舰对话模型，GPT-4o 多模态能力", tags: ["global", "hot"], icon: "💬" },
+      { name: "Claude", url: "https://claude.ai", desc: "Anthropic 出品，长文本理解与推理能力突出", tags: ["global", "hot"], icon: "🧠" },
+      { name: "Gemini", url: "https://gemini.google.com", desc: "Google DeepMind 多模态大模型", tags: ["global"], icon: "✨" },
+      { name: "文心一言", url: "https://yiyan.baidu.com", desc: "百度大模型，中文理解能力强", tags: ["cn"], icon: "🔮" },
+      { name: "通义千问", url: "https://tongyi.aliyun.com", desc: "阿里云大模型，支持多模态交互", tags: ["cn"], icon: "🌊" },
+      { name: "Kimi", url: "https://kimi.moonshot.cn", desc: "月之暗面出品，200万字超长上下文", tags: ["cn", "hot"], icon: "🌙" },
+      { name: "豆包", url: "https://www.doubao.com", desc: "字节跳动大模型助手，支持多种场景", tags: ["cn"], icon: "🫘" },
+      { name: "DeepSeek", url: "https://chat.deepseek.com", desc: "深度求索开源大模型，推理能力卓越", tags: ["cn", "hot", "open"], icon: "🔬" },
+      { name: "智谱清言", url: "https://chatglm.cn", desc: "清华系 GLM 大模型，学术与应用兼备", tags: ["cn", "open"], icon: "📘" },
+      { name: "讯飞星火", url: "https://xinghuo.xfyun.cn", desc: "科大讯飞大模型，语音交互能力强", tags: ["cn"], icon: "🔥" },
+      { name: "Mistral", url: "https://chat.mistral.ai", desc: "法国开源大模型，高效轻量", tags: ["global", "open"], icon: "🌬️" },
+      { name: "Grok", url: "https://grok.x.ai", desc: "xAI 推出，接入实时信息，风格犀利", tags: ["global", "new"], icon: "🚀" },
+      { name: "Perplexity", url: "https://www.perplexity.ai", desc: "AI 搜索引擎+对话，实时联网回答", tags: ["global", "hot"], icon: "🔍" },
+      { name: "腾讯混元", url: "https://hunyuan.tencent.com", desc: "腾讯自研大模型，支持多模态生成", tags: ["cn"], icon: "🔷" },
+    ]
+  },
+
+  // ======== AI 视频 / Video ========
+  {
+    category: "AI 视频",
+    categoryColor: "video",
+    icon: "🎬",
+    tools: [
+      { name: "Sora", url: "https://sora.com", desc: "OpenAI 文生视频模型，电影级画质", tags: ["global", "hot"], icon: "🎥" },
+      { name: "Runway", url: "https://runwayml.com", desc: "Gen-3 视频生成与编辑，影视级工具", tags: ["global", "hot"], icon: "🎞️" },
+      { name: "Pika", url: "https://pika.art", desc: "简单易用的AI视频生成，3D效果出众", tags: ["global"], icon: "⚡" },
+      { name: "Kling (可灵)", url: "https://klingai.com", desc: "快手可灵，国产视频生成标杆", tags: ["cn", "hot"], icon: "🎪" },
+      { name: "即梦", url: "https://jimeng.jianying.com", desc: "字节旗下 AI 视频+图像生成工具", tags: ["cn"], icon: "💭" },
+      { name: "Luma Dream Machine", url: "https://lumalabs.ai/dream-machine", desc: "高质量视频生成，物理真实感强", tags: ["global"], icon: "🌈" },
+      { name: "HailuoAI (海螺)", url: "https://hailuoai.video", desc: "MiniMax 出品，视频生成质量优秀", tags: ["cn", "hot"], icon: "🐚" },
+      { name: "Vidu", url: "https://www.vidu.com", desc: "生数科技4秒高清视频生成", tags: ["cn", "new"], icon: "📹" },
+      { name: "Synthesia", url: "https://www.synthesia.io", desc: "AI 数字人口播视频生成平台", tags: ["global"], icon: "🗣️" },
+      { name: "HeyGen", url: "https://www.heygen.com", desc: "AI 数字人视频+多语言翻译", tags: ["global", "hot"], icon: "🎭" },
+      { name: "Invideo AI", url: "https://invideo.io", desc: "文本生成完整视频，自动配音字幕", tags: ["global"], icon: "🎬" },
+      { name: "Wan (万象)", url: "https://wan.video", desc: "阿里开源视频生成模型", tags: ["cn", "open", "new"], icon: "🌀" },
+    ]
+  },
+
+  // ======== AI 图像 / Image ========
+  {
+    category: "AI 图像",
+    categoryColor: "image",
+    icon: "🎨",
+    tools: [
+      { name: "Midjourney", url: "https://www.midjourney.com", desc: "顶级 AI 绘画，艺术风格惊艳", tags: ["global", "hot"], icon: "🖼️" },
+      { name: "DALL·E 3", url: "https://openai.com/dall-e-3", desc: "OpenAI 图像生成，ChatGPT 内置", tags: ["global"], icon: "🎨" },
+      { name: "Stable Diffusion", url: "https://stability.ai", desc: "开源图像生成模型生态，可本地部署", tags: ["global", "open", "hot"], icon: "🌀" },
+      { name: "Ideogram", url: "https://ideogram.ai", desc: "AI 图像生成，文字渲染能力强", tags: ["global"], icon: "✏️" },
+      { name: "Leonardo AI", url: "https://leonardo.ai", desc: "游戏/概念设计方向的 AI 绘画", tags: ["global"], icon: "🦁" },
+      { name: "通义万相", url: "https://wanx.aliyun.com", desc: "阿里 AI 绘画，风格多样", tags: ["cn", "free"], icon: "🏔️" },
+      { name: "LiblibAI (哩布)", url: "https://www.liblib.art", desc: "中文 Stable Diffusion 模型社区", tags: ["cn"], icon: "🎭" },
+      { name: "Flux", url: "https://flux1.ai", desc: "Black Forest Labs 开源图像模型，质量极高", tags: ["global", "open", "hot"], icon: "⚡" },
+      { name: "Adobe Firefly", url: "https://firefly.adobe.com", desc: "Adobe 官方 AI 生图，商用安全", tags: ["global"], icon: "🔥" },
+      { name: "Recraft", url: "https://www.recraft.ai", desc: "AI 设计工具，矢量图与品牌设计", tags: ["global", "new"], icon: "📐" },
+      { name: "Playground", url: "https://playground.com", desc: "免费 AI 图像生成与编辑平台", tags: ["global", "free"], icon: "🎡" },
+      { name: "美图 AI", url: "https://www.meitu.com", desc: "美图秀秀 AI 绘画与人像美化", tags: ["cn"], icon: "📸" },
+    ]
+  },
+
+  // ======== AI 编程 / Vibe Coding ========
+  {
+    category: "AI 编程 · Vibe Coding",
+    categoryColor: "code",
+    icon: "💻",
+    tools: [
+      { name: "GitHub Copilot", url: "https://github.com/features/copilot", desc: "GitHub AI 编程助手，IDE 深度集成", tags: ["global", "hot"], icon: "🐙" },
+      { name: "Cursor", url: "https://cursor.com", desc: "AI-first 代码编辑器，Vibe Coding 标杆", tags: ["global", "hot"], icon: "⌨️" },
+      { name: "Windsurf", url: "https://windsurf.com", desc: "Codeium 出品的 AI IDE，流畅编码体验", tags: ["global"], icon: "🏄" },
+      { name: "Claude Code", url: "https://docs.anthropic.com/en/docs/claude-code", desc: "Anthropic 终端 AI 编程 Agent", tags: ["global", "hot", "new"], icon: "🖥️" },
+      { name: "Bolt.new", url: "https://bolt.new", desc: "浏览器内 AI 全栈开发，秒级部署", tags: ["global", "hot"], icon: "⚡" },
+      { name: "v0.dev", url: "https://v0.dev", desc: "Vercel AI UI 生成器，前端设计利器", tags: ["global", "hot"], icon: "🎯" },
+      { name: "Lovable", url: "https://lovable.dev", desc: "AI 全栈应用生成器，对话式开发", tags: ["global", "new"], icon: "💜" },
+      { name: "Replit Agent", url: "https://replit.com", desc: "在线 IDE + AI Agent 自动构建应用", tags: ["global"], icon: "🔄" },
+      { name: "CodeBuddy", url: "https://codebuddy.ai", desc: "腾讯 AI 编程助手，多语言支持", tags: ["cn"], icon: "🤝" },
+      { name: "Trae", url: "https://trae.ai", desc: "字节跳动 AI IDE，中文友好", tags: ["cn", "new"], icon: "🌲" },
+      { name: "通义灵码", url: "https://tongyi.aliyun.com/lingma", desc: "阿里 AI 编程助手，VS Code 集成", tags: ["cn", "free"], icon: "🔮" },
+      { name: "Devin", url: "https://devin.ai", desc: "全球首个 AI 软件工程师 Agent", tags: ["global", "new"], icon: "🧑‍💻" },
+      { name: "OpenHands", url: "https://www.all-hands.dev", desc: "开源 AI 软件工程平台", tags: ["global", "open"], icon: "🤲" },
+      { name: "Augment Code", url: "https://www.augmentcode.com", desc: "企业级 AI 编程助手，代码库感知", tags: ["global", "new"], icon: "🔧" },
+    ]
+  },
+
+  // ======== AI 音频/音乐 ========
+  {
+    category: "AI 音频 · 音乐",
+    categoryColor: "audio",
+    icon: "🎵",
+    tools: [
+      { name: "Suno", url: "https://suno.com", desc: "文本生成完整歌曲，支持多种风格", tags: ["global", "hot"], icon: "🎤" },
+      { name: "Udio", url: "https://www.udio.com", desc: "AI 音乐生成，音质与创意兼备", tags: ["global", "hot"], icon: "🎼" },
+      { name: "ElevenLabs", url: "https://elevenlabs.io", desc: "顶级 AI 语音克隆与合成", tags: ["global", "hot"], icon: "🗣️" },
+      { name: "NotebookLM", url: "https://notebooklm.google.com", desc: "Google AI 笔记，可生成播客对话", tags: ["global", "hot"], icon: "📓" },
+      { name: "海绵音乐", url: "https://www.haimianyinyue.com", desc: "字节 AI 音乐创作平台", tags: ["cn"], icon: "🧽" },
+      { name: "天工 SkyMusic", url: "https://music.tiangong.cn", desc: "昆仑万维 AI 音乐生成", tags: ["cn"], icon: "🎵" },
+      { name: "Mubert", url: "https://mubert.com", desc: "AI 生成版权免费背景音乐", tags: ["global", "free"], icon: "🔊" },
+      { name: "Speechify", url: "https://speechify.com", desc: "AI 文字转语音朗读工具", tags: ["global"], icon: "📖" },
+      { name: "Descript", url: "https://www.descript.com", desc: "AI 音视频编辑，像编辑文档一样编辑视频", tags: ["global"], icon: "✂️" },
+    ]
+  },
+
+  // ======== AI 写作 ========
+  {
+    category: "AI 写作 · 文档",
+    categoryColor: "writing",
+    icon: "✍️",
+    tools: [
+      { name: "Notion AI", url: "https://www.notion.so/product/ai", desc: "Notion 内置 AI 写作与知识管理", tags: ["global", "hot"], icon: "📝" },
+      { name: "Jasper", url: "https://www.jasper.ai", desc: "企业级 AI 营销文案生成", tags: ["global"], icon: "💎" },
+      { name: "Copy.ai", url: "https://www.copy.ai", desc: "AI 文案与营销内容生成", tags: ["global"], icon: "📋" },
+      { name: "Grammarly", url: "https://www.grammarly.com", desc: "AI 英文写作助手，语法与风格优化", tags: ["global", "hot"], icon: "✅" },
+      { name: "秘塔写作猫", url: "https://xiezuocat.com", desc: "中文 AI 写作助手，文章润色改写", tags: ["cn"], icon: "🐱" },
+      { name: "飞书妙记", url: "https://www.feishu.cn/product/minutes", desc: "AI 会议记录与内容总结", tags: ["cn"], icon: "📒" },
+      { name: "WPS AI", url: "https://ai.wps.cn", desc: "WPS 办公 AI 助手，文档/表格/PPT", tags: ["cn", "hot"], icon: "📄" },
+      { name: "笔灵 AI", url: "https://ibiling.cn", desc: "AI 公文/论文/营销文案写作", tags: ["cn"], icon: "🖊️" },
+      { name: "Writesonic", url: "https://writesonic.com", desc: "AI 博客与 SEO 内容生成", tags: ["global"], icon: "🚀" },
+      { name: "AFFiNE", url: "https://affine.pro", desc: "开源 AI 知识管理与协作平台", tags: ["global", "open"], icon: "🧩" },
+    ]
+  },
+
+  // ======== AI 搜索 ========
+  {
+    category: "AI 搜索",
+    categoryColor: "search",
+    icon: "🔎",
+    tools: [
+      { name: "Perplexity", url: "https://www.perplexity.ai", desc: "AI 驱动搜索引擎，带引用来源", tags: ["global", "hot"], icon: "🔍" },
+      { name: "秘塔搜索", url: "https://metaso.cn", desc: "无广告 AI 搜索，结构化结果呈现", tags: ["cn", "hot"], icon: "🔮" },
+      { name: "Devv", url: "https://devv.ai", desc: "开发者专用 AI 搜索引擎", tags: ["global"], icon: "💻" },
+      { name: "Phind", url: "https://www.phind.com", desc: "面向开发者的 AI 搜索+对话", tags: ["global"], icon: "🔧" },
+      { name: "天工 AI 搜索", url: "https://www.tiangong.cn", desc: "昆仑万维 AI 搜索引擎", tags: ["cn"], icon: "🌐" },
+      { name: "You.com", url: "https://you.com", desc: "可自定义的 AI 搜索引擎", tags: ["global"], icon: "👤" },
+      { name: "Exa", url: "https://exa.ai", desc: "语义搜索引擎 API，面向开发者", tags: ["global"], icon: "🧬" },
+      { name: "Tavily", url: "https://tavily.com", desc: "为 AI Agent 打造的搜索 API", tags: ["global"], icon: "🤖" },
+    ]
+  },
+
+  // ======== AI 设计 ========
+  {
+    category: "AI 设计 · 创意",
+    categoryColor: "design",
+    icon: "🎭",
+    tools: [
+      { name: "Canva AI", url: "https://www.canva.com", desc: "AI 驱动的全能设计平台", tags: ["global", "hot"], icon: "🎨" },
+      { name: "Figma AI", url: "https://www.figma.com", desc: "UI/UX 设计工具，AI 功能深度集成", tags: ["global", "hot"], icon: "🖌️" },
+      { name: "即时设计", url: "https://js.design", desc: "国产设计工具 + AI 设计助手", tags: ["cn"], icon: "⚡" },
+      { name: "Motiff", url: "https://motiff.com", desc: "猿辅导出品，AI 界面设计工具", tags: ["cn", "new"], icon: "🔲" },
+      { name: "Framer", url: "https://www.framer.com", desc: "AI 网站设计与发布，无需编码", tags: ["global"], icon: "🌐" },
+      { name: "Looka", url: "https://looka.com", desc: "AI Logo 与品牌设计", tags: ["global"], icon: "💠" },
+      { name: "Remove.bg", url: "https://www.remove.bg", desc: "AI 一键抠图去背景", tags: ["global", "free"], icon: "✂️" },
+      { name: "Photoroom", url: "https://www.photoroom.com", desc: "AI 商品图片编辑与背景替换", tags: ["global"], icon: "📦" },
+      { name: "美间 AI", url: "https://www.meijian.com", desc: "AI 室内设计方案生成", tags: ["cn"], icon: "🏠" },
+    ]
+  },
+
+  // ======== AI 效率工具 ========
+  {
+    category: "AI 效率 · 办公",
+    categoryColor: "productivity",
+    icon: "⚙️",
+    tools: [
+      { name: "ChatGPT Plugins", url: "https://chat.openai.com", desc: "GPT 插件生态，连接第三方服务", tags: ["global"], icon: "🔌" },
+      { name: "Gamma", url: "https://gamma.app", desc: "AI 一键生成精美 PPT/文档", tags: ["global", "hot"], icon: "📊" },
+      { name: "Beautiful.ai", url: "https://www.beautiful.ai", desc: "AI 演示文稿设计与排版", tags: ["global"], icon: "✨" },
+      { name: "AiPPT", url: "https://www.aippt.com", desc: "国产 AI PPT 生成工具", tags: ["cn"], icon: "📑" },
+      { name: "Otter.ai", url: "https://otter.ai", desc: "AI 会议记录与实时转写", tags: ["global"], icon: "🦦" },
+      { name: "Reclaim.ai", url: "https://reclaim.ai", desc: "AI 日程管理与时间优化", tags: ["global"], icon: "📅" },
+      { name: "Monica", url: "https://monica.im", desc: "浏览器 AI 助手，一键总结/翻译/写作", tags: ["global"], icon: "👩" },
+      { name: "沉浸式翻译", url: "https://immersivetranslate.com", desc: "AI 双语对照翻译插件", tags: ["cn", "hot", "free"], icon: "🌍" },
+      { name: "Napkin AI", url: "https://www.napkin.ai", desc: "AI 自动将文本转为图表和可视化", tags: ["global", "new"], icon: "📊" },
+      { name: "Liner", url: "https://getliner.com", desc: "AI 网页高亮与知识收集助手", tags: ["global"], icon: "🖍️" },
+    ]
+  },
+
+  // ======== AI Agent ========
+  {
+    category: "AI Agent · 自动化",
+    categoryColor: "agent",
+    icon: "🤖",
+    tools: [
+      { name: "Manus", url: "https://manus.im", desc: "通用 AI Agent，可自主完成复杂任务", tags: ["cn", "hot", "new"], icon: "🦾" },
+      { name: "AutoGPT", url: "https://agpt.co", desc: "开源自主 AI Agent 框架", tags: ["global", "open"], icon: "🔄" },
+      { name: "Coze (扣子)", url: "https://www.coze.com", desc: "字节 AI Bot 开发平台，支持插件和工作流", tags: ["cn", "hot"], icon: "🧩" },
+      { name: "Dify", url: "https://dify.ai", desc: "开源 LLM 应用开发平台", tags: ["cn", "open", "hot"], icon: "🔧" },
+      { name: "LangChain", url: "https://www.langchain.com", desc: "LLM 应用开发框架，Agent 构建利器", tags: ["global", "open"], icon: "🔗" },
+      { name: "CrewAI", url: "https://www.crewai.com", desc: "多 Agent 协作框架", tags: ["global", "open"], icon: "👥" },
+      { name: "Zapier AI", url: "https://zapier.com/ai", desc: "AI 驱动的自动化工作流", tags: ["global"], icon: "⚡" },
+      { name: "Make (Integromat)", url: "https://www.make.com", desc: "可视化自动化平台 + AI 模块", tags: ["global"], icon: "🏗️" },
+      { name: "n8n", url: "https://n8n.io", desc: "开源工作流自动化 + AI 集成", tags: ["global", "open"], icon: "🔀" },
+      { name: "FastGPT", url: "https://fastgpt.in", desc: "开源 AI 知识库问答系统", tags: ["cn", "open"], icon: "💨" },
+    ]
+  },
+
+  // ======== AI 3D / 空间 ========
+  {
+    category: "AI 3D · 空间计算",
+    categoryColor: "3d",
+    icon: "🧊",
+    tools: [
+      { name: "Meshy", url: "https://www.meshy.ai", desc: "文本/图片生成 3D 模型", tags: ["global", "hot"], icon: "🧊" },
+      { name: "Tripo", url: "https://www.tripo3d.ai", desc: "AI 3D 模型生成，速度极快", tags: ["cn", "new"], icon: "🔺" },
+      { name: "CSM.ai", url: "https://csm.ai", desc: "图片/视频转 3D 世界", tags: ["global"], icon: "🌍" },
+      { name: "Spline AI", url: "https://spline.design", desc: "AI 辅助 3D 设计与交互", tags: ["global"], icon: "🎲" },
+      { name: "Kaedim", url: "https://www.kaedim3d.com", desc: "2D 图片转 3D 资产", tags: ["global"], icon: "📦" },
+      { name: "Luma AI", url: "https://lumalabs.ai", desc: "NeRF 3D 场景捕捉与重建", tags: ["global"], icon: "💎" },
+    ]
+  },
+
+  // ======== AI 数据分析 ========
+  {
+    category: "AI 数据 · 分析",
+    categoryColor: "data",
+    icon: "📊",
+    tools: [
+      { name: "Julius AI", url: "https://julius.ai", desc: "AI 数据分析助手，对话式探索数据", tags: ["global"], icon: "📈" },
+      { name: "Obviously AI", url: "https://www.obviously.ai", desc: "无代码 AI 预测分析平台", tags: ["global"], icon: "🔮" },
+      { name: "Akkio", url: "https://www.akkio.com", desc: "无代码 AI 数据分析与预测", tags: ["global"], icon: "📉" },
+      { name: "ChatExcel", url: "https://chatexcel.com", desc: "AI 驱动的 Excel 数据处理", tags: ["cn", "free"], icon: "📊" },
+      { name: "Rows AI", url: "https://rows.com", desc: "AI 增强的电子表格工具", tags: ["global"], icon: "📋" },
+      { name: "网易有数", url: "https://youdata.163.com", desc: "网易 AI 数据可视化与 BI 平台", tags: ["cn"], icon: "📊" },
+    ]
+  },
+];
+
+// ============================================================
+// APP LOGIC
+// ============================================================
+
+const mainContent = document.getElementById('mainContent');
+const searchInput = document.getElementById('searchInput');
+const categoryNav = document.getElementById('categoryNav');
+const noResults = document.getElementById('noResults');
+const searchCount = document.getElementById('searchCount');
+const scrollTopBtn = document.getElementById('scrollTop');
+
+const TAG_LABELS = {
+  cn: '国产', global: '海外', free: '免费', hot: '🔥热门', new: '🆕新', open: '开源'
+};
+
+let currentFilter = 'all';
+
+// Flatten all tools
+function getAllTools() {
+  const all = [];
+  AI_TOOLS.forEach(cat => {
+    cat.tools.forEach(t => {
+      all.push({ ...t, category: cat.category, categoryColor: cat.categoryColor, catIcon: cat.icon });
+    });
+  });
+  return all;
+}
+
+// Stats
+function updateStats() {
+  const allTools = getAllTools();
+  document.getElementById('toolCount').textContent = allTools.length;
+  document.getElementById('catCount').textContent = AI_TOOLS.length;
+}
+
+// Build category nav
+function buildCategoryNav() {
+  let html = `<button class="cat-btn active" data-cat="all">全部</button>`;
+  AI_TOOLS.forEach(cat => {
+    html += `<button class="cat-btn" data-cat="${cat.category}">${cat.icon} ${cat.category}</button>`;
+  });
+  categoryNav.innerHTML = html;
+
+  categoryNav.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      categoryNav.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.cat;
+      render();
+    });
+  });
+}
+
+// Render tool card
+function renderCard(tool, catColor) {
+  const tagHTML = tool.tags.map(t => 
+    `<span class="tool-tag ${t}">${TAG_LABELS[t] || t}</span>`
+  ).join('');
+
+  return `
+    <a class="tool-card" href="${tool.url}" target="_blank" rel="noopener" 
+       style="--cat-color: var(--c-${catColor}); --cat-bg: var(--c-${catColor}-bg)">
+      <style>
+        .tool-card[style*="--c-${catColor}"]::before {
+          background: linear-gradient(90deg, var(--c-${catColor}), transparent);
+        }
+      </style>
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background: var(--c-${catColor}-bg)">${tool.icon}</div>
+        <div class="tool-name">${tool.name}</div>
+      </div>
+      <div class="tool-desc">${tool.desc}</div>
+      <div class="tool-tags">${tagHTML}</div>
+    </a>
+  `;
+}
+
+// Main render
+function render() {
+  const query = searchInput.value.trim().toLowerCase();
+  let totalVisible = 0;
+  let html = '';
+
+  AI_TOOLS.forEach(cat => {
+    if (currentFilter !== 'all' && currentFilter !== cat.category) return;
+
+    const filtered = cat.tools.filter(t => {
+      if (!query) return true;
+      const tagStr = t.tags.map(tg => TAG_LABELS[tg] || tg).join(' ');
+      return t.name.toLowerCase().includes(query) ||
+             t.desc.toLowerCase().includes(query) ||
+             tagStr.toLowerCase().includes(query) ||
+             cat.category.toLowerCase().includes(query);
+    });
+
+    if (filtered.length === 0) return;
+    totalVisible += filtered.length;
+
+    html += `
+      <section class="category-section" id="cat-${cat.categoryColor}">
+        <div class="category-header">
+          <div class="category-dot" style="background: var(--c-${cat.categoryColor})"></div>
+          <h2 class="category-title">${cat.icon} ${cat.category}</h2>
+          <span class="category-count">${filtered.length}</span>
+        </div>
+        <div class="tool-grid">
+          ${filtered.map(t => renderCard(t, cat.categoryColor)).join('')}
+        </div>
+      </section>
+    `;
+  });
+
+  mainContent.innerHTML = html;
+
+  if (totalVisible === 0) {
+    noResults.classList.remove('hidden');
+    searchCount.textContent = '';
+  } else {
+    noResults.classList.add('hidden');
+    if (query) {
+      searchCount.innerHTML = `找到 <span>${totalVisible}</span> 个相关工具`;
+    } else {
+      searchCount.textContent = '';
+    }
+  }
+
+  // Re-apply card hover color
+  document.querySelectorAll('.tool-card').forEach(card => {
+    const style = card.getAttribute('style');
+    if (style) {
+      const colorMatch = style.match(/--c-(\w+)/);
+      if (colorMatch) {
+        card.querySelector('.tool-card-top .tool-icon')?.style;
+      }
+    }
+  });
+}
+
+// Search debounce
+let searchTimer;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render, 200);
+});
+
+// Scroll to top
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+});
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Init
+updateStats();
+buildCategoryNav();
+render();
+</script>
+</body>
+</html>
